@@ -1,0 +1,111 @@
+# Candidate models for the selection exercise.
+# price_in / price_out = USD per 1M tokens.  null = YOU must look it up on the
+# provider's pricing page today (prices change; never trust a slide or memory).
+# For self-hosted models, put your *effective* USD per 1M tokens (see `python -m ms_lab sizing`).
+# data_residency: global | in-region | self-hosted | unknown   (feeds your compliance judgement)
+# Providers: anthropic | openai_compat (OpenAI, Ollama, vLLM, Groq, Together ... any OpenAI-style endpoint) | mock
+
+models:
+  # ---- Offline dry-run models (no API key; simulated; used to rehearse the workflow) ----
+  mock-large:
+    provider: mock
+    tier: frontier
+    hosting: hosted-api
+    context_window: 200000
+    price_in: 5.0          # illustrative only
+    price_out: 25.0        # illustrative only
+    data_residency: global
+    mock_error_rate: 0.05
+    mock_ttft: 0.6
+    mock_tps: 70
+  mock-small:
+    provider: mock
+    tier: small
+    hosting: hosted-api
+    context_window: 32000
+    price_in: 0.25
+    price_out: 1.25
+    data_residency: global
+    mock_error_rate: 0.30
+    mock_ttft: 0.25
+    mock_tps: 180
+  mock-selfhosted:
+    provider: mock
+    tier: small-open-weight
+    hosting: self-hosted
+    context_window: 8000
+    price_in: 0.10
+    price_out: 0.10
+    data_residency: self-hosted
+    mock_error_rate: 0.45
+    mock_ttft: 0.35
+    mock_tps: 90
+
+  # ---- Real hosted models (need ANTHROPIC_API_KEY). Fill the prices! ----
+  claude-haiku:
+    provider: anthropic
+    model: claude-haiku-5-5
+    api_key_env: ANTHROPIC_API_KEY
+    tier: small
+    hosting: hosted-api
+    context_window: null     # TODO look up
+    price_in: null           # TODO look up
+    price_out: null          # TODO look up
+    data_residency: global
+  claude-sonnet:
+    provider: anthropic
+    model: claude-sonnet-5-5
+    api_key_env: ANTHROPIC_API_KEY
+    tier: balanced
+    hosting: hosted-api
+    context_window: null
+    price_in: null
+    price_out: null
+    data_residency: global
+  claude-opus:
+    provider: anthropic
+    model: claude-opus-5-5
+    api_key_env: ANTHROPIC_API_KEY
+    tier: frontier
+    hosting: hosted-api
+    context_window: null
+    price_in: null
+    price_out: null
+    data_residency: global
+
+  # ---- Open-weight models served locally via Ollama ----
+  llama-3b-local:
+    provider: openai_compat
+    base_url: http://localhost:11434/v1   # Ollama
+    api_key_env: null
+    model: llama3.2:3b
+    tier: small-open-weight
+    hosting: self-hosted
+    context_window: 8000     # configured num_ctx, not the model maximum
+    price_in: 0.0            # TODO replace with effective cost from your sizing estimate
+    price_out: 0.0
+    data_residency: self-hosted
+  qwen-7b-local:
+    provider: openai_compat
+    base_url: http://localhost:11434/v1   # Ollama
+    api_key_env: null
+    model: qwen2.5:7b
+    tier: small-open-weight
+    hosting: self-hosted
+    context_window: 8000
+    price_in: 0.0
+    price_out: 0.0
+    data_residency: self-hosted
+
+  # ---- Template: add OpenAI / Gemini / others the same way ----
+  # my-model:
+  #   provider: openai_compat
+  #   base_url: https://api.openai.com/v1
+  #   api_key_env: OPENAI_API_KEY
+  #   model: <model-id>
+  #   tier: balanced
+  #   hosting: hosted-api
+  #   context_window: 128000
+  #   price_in: 0.0
+  #   price_out: 0.0
+  #   data_residency: global

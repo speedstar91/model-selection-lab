@@ -1,0 +1,3 @@
+pyyaml>=6.0
+tiktoken>=0.7      # only for demos/token_demo.py
+pytest>=8.0        # only for tests

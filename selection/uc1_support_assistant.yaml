@@ -1,0 +1,11 @@
+# YOUR decision inputs for uc1_support_assistant. Edit, justify in your write-up.
+weights:            # must reflect THIS use case. Change them and defend the change.
+  quality: 0.35
+  cost: 0.15
+  latency: 0.20
+  context_fit: 0.10   # auto-computed from the context window vs the use case requirement
+  compliance_fit: 0.20
+compliance_fit:     # 0-5 per model. 0 = disqualified (e.g. data may not leave the region / the building)
+  mock-large: 3
+  mock-small: 3
+  mock-selfhosted: 5
